@@ -3,236 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Manifesto | Aura Archive</title>
+    <title>The Manifesto | Aura</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,ital,wght@7..72,200..900&family=Plus+Jakarta+Sans:wght@200;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@100..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --bg: #090909;
-            --text: #e0e0e0;
-            --accent: #124af0;
-            --serif: 'Literata', serif;
-            --sans: 'Plus Jakarta Sans', sans-serif;
-            --grain-opacity: 0.05;
+            --void: #050505;
+            --surface: #0a0a0a;
+            --cobalt: #124af0;
+            --crimson: #d91616;
+            --text-primary: #f0f0f0;
+            --text-muted: #6b6b6b;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-sans: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
+        /* Reset & Base */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-font-smoothing: antialiased;
+            border-radius: 0 !important; /* Total rejection of SaaS rounded corners */
+        }
+        
+        ::selection {
+            background: var(--cobalt);
+            color: #fff;
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: var(--sans);
+            background-color: var(--void);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            line-height: 1.4;
+            cursor: crosshair; /* Editorial/technical feel */
         }
 
-        /* The Grain Overlay - The "Soul" */
-        body::before {
-            content: "";
+        /* Texture / Film Grain */
+        .texture {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.4;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
+        /* Abstract Geometric Disturbance */
+        .geometric-scar {
+            position: fixed;
+            top: 0;
+            right: 15vw;
+            width: 1px;
+            height: 100vh;
+            background: linear-gradient(180deg, transparent 0%, var(--cobalt) 50%, transparent 100%);
+            opacity: 0.3;
+            z-index: -1;
+            transform-origin: center;
+        }
+
+        .geometric-scar::after {
+            content: '';
+            position: absolute;
+            top: 40vh;
+            left: -10vw;
+            width: 20vw;
+            height: 1px;
+            background: var(--cobalt);
+            opacity: 0.2;
+            transform: rotate(-15deg);
+        }
+
+        /* Navigation */
+        .meta-nav {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
-            opacity: var(--grain-opacity);
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 10vh 5vw;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 40px;
-            right: 5vw;
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            mix-blend-mode: difference;
             z-index: 100;
         }
-
-        nav a {
-            color: var(--text);
+        
+        .meta-nav a {
+            color: inherit;
             text-decoration: none;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2rem;
-            font-weight: 700;
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
+            position: relative;
+            transition: color 0.4s ease;
+        }
+        
+        .meta-nav a:hover {
+            color: var(--cobalt);
         }
 
-        nav a:hover {
-            opacity: 1;
+        /* Hero / Title Composition */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            padding: 0 4vw;
+            align-items: center;
+            position: relative;
         }
 
-        /* Header Section */
-        header {
-            margin-bottom: 20vh;
+        .hero-stamp {
+            grid-column: 2 / 4;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transform: rotate(-90deg) translateX(-100%);
+            transform-origin: left bottom;
+            white-space: nowrap;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            animation: fadeLeft 1.2s ease 0.5s forwards;
         }
 
-        .line {
-            height: 1px;
-            background: var(--text);
-            width: 0%;
-            margin-bottom: 2rem;
-            opacity: 0.1;
-            transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1);
-        }
-
-        .title {
-            font-family: var(--serif);
-            font-size: clamp(4rem, 12vw, 12rem);
+        .hero-title {
+            grid-column: 3 / 12;
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 11vw, 15rem);
             font-weight: 300;
-            line-height: 0.85;
-            letter-spacing: -0.04em;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            text-transform: lowercase;
+            margin-left: -2vw;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: riseUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+        
+        .hero-title em {
+            display: block;
             font-style: italic;
+            color: var(--text-muted);
+            margin-left: 15vw;
+            transition: color 0.5s ease;
         }
 
-        /* Editorial Grid */
-        .manifesto-body {
+        .hero-title:hover em {
+            color: var(--cobalt);
+        }
+
+        /* Body Editorials */
+        .editorial-section {
+            padding: 15vh 4vw;
             display: grid;
             grid-template-columns: repeat(12, 1fr);
             gap: 2rem;
+            position: relative;
         }
 
-        .section {
-            grid-column: 5 / 12;
-            margin-bottom: 15vh;
+        .editorial-num {
+            grid-column: 2 / 4;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--cobalt);
         }
 
-        .section-number {
-            font-family: var(--sans);
-            font-size: 0.7rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            display: block;
-            color: var(--accent);
-            letter-spacing: 0.3rem;
+        .editorial-content {
+            grid-column: 5 / 10;
         }
 
-        h2 {
-            font-family: var(--serif);
-            font-size: clamp(2rem, 5vw, 4rem);
-            margin-bottom: 2rem;
+        .editorial-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5vw, 5rem);
             font-weight: 400;
-            line-height: 1.1;
+            line-height: 0.95;
+            margin-bottom: 3rem;
+            letter-spacing: -0.03em;
         }
 
-        p {
-            font-size: clamp(1.1rem, 1.5vw, 1.4rem);
-            font-weight: 200;
-            opacity: 0.8;
-            max-width: 35ch;
+        .editorial-content p {
+            font-size: clamp(1rem, 1.2vw, 1.2rem);
+            color: var(--text-muted);
             margin-bottom: 2rem;
+            max-width: 45ch;
         }
 
-        .offset-p {
-            grid-column: 2 / 6;
-            align-self: end;
-            margin-bottom: 15vh;
-            font-family: var(--serif);
+        /* Brutalist Interruption Block */
+        .interruption {
+            grid-column: 8 / 13;
+            background: var(--surface);
+            padding: 4rem;
+            border-left: 1px solid var(--text-muted);
+            margin-top: -10vh;
+            margin-bottom: 10vh;
+            position: relative;
+        }
+
+        .interruption p {
+            font-family: var(--font-display);
             font-style: italic;
-            font-size: 1.8rem;
-            line-height: 1.2;
-            opacity: 1;
-            color: var(--accent);
+            font-size: clamp(1.5rem, 2.5vw, 2.7rem);
+            color: var(--text-primary);
+            line-height: 1.1;
+            max-width: 100%;
+        }
+
+        .interruption::before {
+            content: 'STATEMENT';
+            position: absolute;
+            top: -0.65rem;
+            left: 4rem;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            background: var(--void);
+            padding: 0 0.5rem;
+            color: var(--cobalt);
+            letter-spacing: 0.2rem;
         }
 
         /* Footer */
-        footer {
-            padding: 10vh 0;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        .end-mark {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
         }
 
-        .back-link {
-            font-family: var(--serif);
-            font-size: 2rem;
-            color: var(--text);
+        .end-mark a {
+            color: var(--cobalt);
             text-decoration: none;
-            opacity: 0.5;
-            transition: opacity 0.3s ease, font-style 0.3s ease;
+            transition: letter-spacing 0.4s ease;
         }
-
-        .back-link:hover {
-            opacity: 1;
-            font-style: italic;
+        
+        .end-mark a:hover {
+            letter-spacing: 0.5em;
         }
 
         /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes riseUp {
+            0% { opacity: 0; transform: translateY(60px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeLeft {
+            0% { opacity: 0; transform: rotate(-90deg) translateX(-100%) translateY(20px); }
+            100% { opacity: 1; transform: rotate(-90deg) translateX(-100%) translateY(0); }
         }
 
-        .animate {
-            animation: fadeIn 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        /* Scrollytelling element setups */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .delay-1 { animation-delay: 0.2s; }
-        .delay-2 { animation-delay: 0.4s; }
+        
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
     </style>
 </head>
 <body>
 
-    <nav>
-        <a href="index.html">Index</a>
+    <div class="texture"></div>
+    <div class="geometric-scar"></div>
+
+    <nav class="meta-nav">
+        <div>Doc_Ref: M-01</div>
+        <a href="index.html">[ Return to Index ]</a>
     </nav>
 
-    <div class="container">
-        <header>
-            <div id="top-line" class="line"></div>
-            <h1 class="title animate">The Grain <br> of Time.</h1>
-        </header>
+    <header class="hero">
+        <div class="hero-stamp">Est. 2026 / Aura DB</div>
+        <h1 class="hero-title">
+            The death of<br>
+            <em>the container.</em>
+        </h1>
+    </header>
 
-        <article class="manifesto-body">
-            
-            <div class="offset-p animate delay-2">
-                "We do not archive to remember. We archive to witness the decay."
+    <main>
+        <section class="editorial-section">
+            <div class="editorial-num reveal-on-scroll">001</div>
+            <div class="editorial-content reveal-on-scroll">
+                <h2>A rejection of the generic.</h2>
+                <p>The web was promised as an infinite canvas, yet we constrained it into templated boxes, floating cards, and rounded edges. We traded the soul of publication for the efficiency of the dashboard.</p>
+                <p>Aura stands as an architectural counter-movement. Content does not belong in a container; it is the structure itself. The typography holds the weight. The negative space is the foundation.</p>
             </div>
+        </section>
 
-            <section class="section animate delay-1">
-                <span class="section-number">01</span>
-                <h2>Against the Infinite Scroll.</h2>
-                <p>The modern web is a river of sludge. It asks for your attention but offers only ghosts. We believe in the static. In the weight of the digital object.</p>
-                <p>An archive should feel like a physical room. You must walk through it. You must feel the walls.</p>
-            </section>
+        <section class="editorial-section">
+            <div class="interruption reveal-on-scroll">
+                <p>"By removing the borders that comfort the user, we force them to confront the gravity of the artifact."</p>
+            </div>
+            
+            <div class="editorial-num reveal-on-scroll" style="grid-column: 4/6">002</div>
+            <div class="editorial-content reveal-on-scroll" style="grid-column: 6/12">
+                <h2>Cinematic asymmetry.</h2>
+                <p>Information should possess a rhythm. Like a title sequence running in deep shadow, the composition must pull the eye through calculated imbalances. Cobalt cuts through the dark not as a decoration, but as a deliberate interruption.</p>
+                <p>We do not align to center. We do not stack symmetrically. We curate the stagger.</p>
+            </div>
+        </section>
+    </main>
 
-            <section class="section animate delay-2">
-                <span class="section-number">02</span>
-                <h2>The Beauty of the Asymmetric.</h2>
-                <p>Perfect alignment is for accounting software. For experiences that matter, we embrace the 'stumble'. The moment where the eye has to work to find the horizon.</p>
-            </section>
-
-            <section class="section animate">
-                <span class="section-number">03</span>
-                <h2>The Luxury of Void.</h2>
-                <p>Space is not empty. Space is information. By refusing to fill every pixel, we give the content the air it needs to breathe—and sometimes, to scream.</p>
-            </section>
-
-        </article>
-
-        <footer>
-            <a href="index.html" class="back-link">Return to the Monolith</a>
-        </footer>
-    </div>
+    <footer class="end-mark">
+        <a href="index.html">Log Out of the Monolith</a>
+    </footer>
 
     <script>
-        // Simple trigger for the line animation
-        window.onload = () => {
-            document.getElementById('top-line').style.width = '100vw';
-        }
+        // Simple Intersection Observer to trigger scroll reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -100px 0px" });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
     </script>
+
 </body>
 </html>
