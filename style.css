@@ -1,0 +1,196 @@
+:root {
+  /* Tonal Architecture */
+  --surface: #131313;
+  --surface-container-lowest: #0e0e0e;
+  --surface-container-low: #1c1b1b;
+  --surface-container-highest: #353534;
+  --surface-bright: #3a3939;
+
+  /* Typography Colors */
+  --on-surface: #e5e2e1;
+  --on-surface-variant: #c4c5d9;
+  
+  /* Accents */
+  --inverse-primary: #124af0; /* Electric Cobalt */
+  --on-primary: #002388;
+  
+  /* Lines/Borders for subtle Ghost Containers */
+  --outline-variant: rgba(67, 70, 86, 0.15); /* 15% opacity */
+
+  /* Fonts */
+  --font-serif: 'Newsreader', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* NO ROUNDED CORNERS! */
+  border-radius: 0 !important;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.archive-header {
+  padding: 10vh 5vw 15vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  background: linear-gradient(180deg, var(--surface-container-lowest) 0%, var(--surface) 100%);
+}
+
+.metadata-meta {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+}
+
+.monolith-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+
+/* Primary Action / Button */
+.primary-action {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  background-color: var(--inverse-primary);
+  color: #ffffff;
+  border: none;
+  padding: 1.25rem 2.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.primary-action:hover {
+  transform: translateY(-2px);
+  background-color: #0035be; 
+}
+
+/* The Anti-Grid Archive Gallery */
+.archive-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 15vh; /* Massive vertical pacing */
+  padding: 0 5vw 15vh;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.artifact {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 650px;
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+/* Rhythmic asymmetry */
+.artifact-left {
+  align-self: flex-start;
+  margin-left: 5vw;
+}
+
+.artifact-right {
+  align-self: flex-end;
+  margin-right: 10vw;
+}
+
+.artifact-center {
+  align-self: center;
+  text-align: center;
+  align-items: center;
+  max-width: 900px;
+}
+
+.artifact-center .artifact-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.artifact-meta {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.artifact-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.2;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.artifact-title:hover {
+  color: var(--inverse-primary);
+}
+
+.artifact-body {
+  font-family: var(--font-sans);
+  color: var(--on-surface-variant);
+  font-size: 1.1rem;
+  max-width: 50ch;
+}
+.artifact-center .artifact-body {
+  text-align: center;
+}
+
+/* Ghost Container - using outlined variant */
+.ghost-container {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--outline-variant); /* strictly 15% opacity */
+  display: inline-block;
+  align-self: flex-start;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.ghost-container:hover {
+  border-color: var(--inverse-primary);
+  background-color: rgba(18, 74, 240, 0.05);
+}
+
+.ghost-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--inverse-primary);
+}
+
+.archive-footer {
+  text-align: center;
+  padding: 10vh 0;
+  border-top: 1px solid var(--surface-container-high);
+  margin-top: auto;
+}
